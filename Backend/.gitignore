@@ -1,0 +1,31 @@
+## .NET build output
+bin/
+obj/
+
+## Uploads (runtime directory — not committed)
+uploads/resumes/
+uploads/documents/
+uploads/materials/
+
+## Sensitive config
+appsettings.Development.json
+appsettings.Production.json
+.env
+*.env
+
+## EF Core migrations (optional — remove this line if you want to commit migrations)
+## Data/Migrations/
+
+## IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Logs
+*.log
+logs/
