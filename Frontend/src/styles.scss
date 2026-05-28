@@ -1,0 +1,74 @@
+@use '@angular/material' as mat;
+
+// --- Custom theme ---
+html {
+  height: 100%;
+  @include mat.theme((
+    color: (
+      primary: mat.$violet-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Inter,
+    density: 0,
+  ));
+}
+
+body {
+  color-scheme: light;
+  background-color: #f5f6fa;
+  color: var(--mat-sys-on-surface);
+  font-family: 'Inter', 'Roboto', sans-serif;
+  margin: 0;
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// --- Toast / Snackbar custom styles ---
+.snack-success .mdc-snackbar__surface {
+  background: #1b5e20 !important;
+  color: white !important;
+}
+.snack-error .mdc-snackbar__surface {
+  background: #b71c1c !important;
+  color: white !important;
+}
+.snack-info .mdc-snackbar__surface {
+  background: #0d47a1 !important;
+  color: white !important;
+}
+.snack-warning .mdc-snackbar__surface {
+  background: #e65100 !important;
+  color: white !important;
+}
+
+// --- Global resets & utilities ---
+* { box-sizing: border-box; }
+
+a { text-decoration: none; }
+
+.mat-mdc-card { box-shadow: 0 2px 8px rgba(0,0,0,0.06) !important; }
+
+// Scrollbar styling
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(102, 126, 234, 0.3); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(102, 126, 234, 0.6); }
+
+// Page transitions
+router-outlet + * {
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+// Mat form-field density
+.mat-mdc-form-field { font-size: 14px; }
+
+// Responsive helpers
+@media (max-width: 768px) {
+  .hide-mobile { display: none !important; }
+}
